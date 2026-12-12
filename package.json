@@ -1,0 +1,16 @@
+{
+  "name": "doc-ssh",
+  "private": true,
+  "scripts": {
+    "build": "docmd build"
+  },
+  "devDependencies": {
+    "@docmd/core": "^0.8.17"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@docmd/plugin-okf": "^0.10.3"
+  }
+}

@@ -12,29 +12,29 @@
 
     将加密隧道复用为若干逻辑信道。它建立在验证协议之上。
 
-<figure><img src=".gitbook/assets/1.png" alt=""><figcaption></figcaption></figure>
+![](assets/gitbook/1.png)
 
 ### 1.2 SSH工作流
 
-<figure><img src=".gitbook/assets/howitworks2022-03-10-23-46-09.png" alt=""><figcaption></figcaption></figure>
+![](assets/gitbook/howitworks2022-03-10-23-46-09.png)
 
 ### 1.3 通过Wireshark抓包分析各个阶段
 
 #### 1.3.1 TCP三次握手
 
-<figure><img src=".gitbook/assets/howitworks2022-03-10-23-46-27.png" alt=""><figcaption></figcaption></figure>
+![](assets/gitbook/howitworks2022-03-10-23-46-27.png)
 
 SSH服务器端在22端口侦听客户端的连接请求，接收到客户端的连接建立请求后，与客户端进行三次握手，建立起一条TCP连接，后续的所有报文交互都在这个TCP连接之上进行。
 
 #### 1.3.2 版本协商
 
-<figure><img src=".gitbook/assets/howitworks2022-03-10-23-46-44.png" alt=""><figcaption></figcaption></figure>
+![](assets/gitbook/howitworks2022-03-10-23-46-44.png)
 
 服务器和客户端都会向对端发送自己支持的版本号。服务器端和客户端收到对端发送过来的版本后，与本端的版本号进行比较，双方都支持的最高版本号即为协商出的版本号。
 
 #### 1.3.3 算法协商
 
-<figure><img src=".gitbook/assets/howitworks2022-03-10-23-47-01.png" alt=""><figcaption></figcaption></figure>
+![](assets/gitbook/howitworks2022-03-10-23-47-01.png)
 
 * 客户端和服务器端都将自己支持的算法列表发送给对方；
 * 双方依次协商每一种算法（密钥交换算法、加密算法等）。每种算法的协商过程均为：从客户端的算法列表中取出第一个算法，在服务器端的列表中查找相应的算法，如果匹配上相同的算法，则该算法协商成功；否则继续从客户端算法列表中取出下一个算法，在服务器端的算法列表中匹配，直到匹配成功。如果客户端支持的算法全部匹配失败，则该算法协商失败。
@@ -52,21 +52,21 @@ SSH服务器端在22端口侦听客户端的连接请求，接收到客户端的
 
 #### 1.3.4 密钥交换
 
-<figure><img src=".gitbook/assets/howitworks2022-03-10-23-47-18.png" alt=""><figcaption></figcaption></figure>
+![](assets/gitbook/howitworks2022-03-10-23-47-18.png)
 
 客户端生成一个临时密钥ephemera- public key发送给服务器端【？目前还没搞明白为什么？】
 
-<figure><img src=".gitbook/assets/howitworks2022-03-10-23-47-29.png" alt=""><figcaption></figcaption></figure>
+![](assets/gitbook/howitworks2022-03-10-23-47-29.png)
 
 服务端与客户端使用Diffie-Hellman算法生成会话密钥Session key。
 
 在这个包中，服务器端将主机密钥Host Key、会话密钥Session key、签名等一同发送给客户端。
 
-<figure><img src=".gitbook/assets/howitworks2022-03-10-23-47-38.png" alt=""><figcaption></figcaption></figure>
+![](assets/gitbook/howitworks2022-03-10-23-47-38.png)
 
 客户端回复一个New Key，接下来进入加密通信。
 
-<figure><img src=".gitbook/assets/howitworks2022-03-10-23-47-47.png" alt=""><figcaption></figcaption></figure>
+![](assets/gitbook/howitworks2022-03-10-23-47-47.png)
 
 接下来的会话过程全程加密，从抓包中已经看不到任何铭文信息了。
 
